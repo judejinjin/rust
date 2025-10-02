@@ -1,0 +1,35 @@
+use std::cmp::Ordering;
+
+// TODO: implement the `min` function used in the tests.
+pub fn min<T: PartialOrd>(a: T, b: T) -> T {
+    if a < b {
+        a
+    } else {
+        b
+    }
+}
+
+fn min_ord<T: Ord>(l: T, r: T) -> T {
+    match l.cmp(&r) {
+        Ordering::Less | Ordering::Equal => l,
+        Ordering::Greater => r,
+    }
+}
+
+#[test]
+fn integers() {
+    assert_eq!(min(0, 10), 0);
+    assert_eq!(min(500, 123), 123);
+}
+
+#[test]
+fn chars() {
+    assert_eq!(min('a', 'z'), 'a');
+    assert_eq!(min('7', '1'), '1');
+}
+
+#[test]
+fn strings() {
+    assert_eq!(min("hello", "goodbye"), "goodbye");
+    assert_eq!(min("bat", "armadillo"), "armadillo");
+}
