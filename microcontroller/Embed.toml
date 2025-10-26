@@ -1,0 +1,29 @@
+# Embed.toml - Configuration for cargo-embed
+
+[default.general]
+chip = "nrf52833_xxAA"
+
+[default.rtt]
+enabled = true
+
+[default.gdb]
+enabled = false
+
+[debug.general]
+chip = "nrf52833_xxAA"
+
+[debug.rtt]
+enabled = true
+
+[debug.gdb]
+enabled = true
+gdb_connection_string = "localhost:2331"
+
+[release.general]
+chip = "nrf52833_xxAA"
+
+[release.rtt]
+enabled = false
+
+[release.gdb]
+enabled = false
